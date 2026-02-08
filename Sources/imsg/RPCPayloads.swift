@@ -79,8 +79,10 @@ func reactionPayload(_ reaction: Reaction) -> [String: Any] {
 }
 
 func isGroupHandle(identifier: String, guid: String) -> Bool {
-  let handle = identifier.isEmpty ? guid : identifier
-  return handle.contains(";+;") || handle.contains(";-;")
+  // Check both identifier and guid for group patterns, since either may contain
+  // the ";+;" or ";-;" markers that indicate a group chat.
+  return identifier.contains(";+;") || identifier.contains(";-;")
+      || guid.contains(";+;") || guid.contains(";-;")
 }
 
 func stringParam(_ value: Any?) -> String? {
